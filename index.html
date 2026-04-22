@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Combined Web Project</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #message { font-weight: bold; margin-top: 10px; }
+    .section { margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <h1 id="pageTitle">Introduction to HTML DOM</h1>
+
+  <!-- Section 1: Form Validation -->
+  <div class="section">
+    <h2>Form Validation</h2>
+    <form id="loginForm">
+      <label>Email:</label>
+      <input type="text" id="email"><br><br>
+
+      <label>Password:</label>
+      <input type="password" id="password"><br><br>
+
+      <label>Age:</label>
+      <input type="number" id="age"><br><br>
+
+      <button type="submit">Login</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <!-- Section 2: DOM Access -->
+  <div class="section">
+    <h2>DOM Access Example</h2>
+    <p id="para1"></p>
+    <p id="para2"></p>
+    <button onclick="displayTitle()">Show Page Title in Paragraphs</button>
+  </div>
+
+  <!-- Section 3: External JS Demo -->
+  <div class="section">
+    <h2>External JS Demo</h2>
+    <button type="button" onclick="myFunction()">Click Me!</button>
+    <p id="demo"></p>
+  </div>
+
+  <script>
+    // Form validation
+    function validate(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const pass = document.getElementById('password').value;
+      const age = document.getElementById('age').value;
+      const msgBox = document.getElementById('message');
+
+      let message = '';
+
+      if (email === '') {
+        message = 'Please enter an email.';
+        msgBox.style.color = 'red';
+      } else if (pass.length < 8) {
+        message = 'Password must be at least 8 characters.';
+        msgBox.style.color = 'red';
+      } else if (age === '' || age < 12 || age > 50) {
+        message = 'Age must be between 12 and 50.';
+        msgBox.style.color = 'red';
+      } else {
+        message = 'Login successful!';
+        msgBox.style.color = 'green';
+      }
+
+      msgBox.innerHTML = message;
+    }
+    document.getElementById('loginForm').addEventListener('submit', validate);
+
+    // DOM Access assignment solution
+    function displayTitle() {
+      var titleText = document.getElementById("pageTitle").innerHTML;
+      document.getElementById("para1").innerHTML = "Paragraph 1: " + titleText;
+      document.getElementById("para2").innerHTML = "Paragraph 2: " + titleText;
+    }
+
+    // External JS demo (simulated inline here)
+    function myFunction() {
+      document.getElementById("demo").innerHTML = "Hello from external JS!";
+    }
+  </script>
+</body>
+</html>
